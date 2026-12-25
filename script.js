@@ -22,8 +22,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const backMemoriesBtn = document.getElementById("back-memories-btn");
 
   const musicPlayerBar = document.getElementById("music-player-bar");
-  const quickPreviewAddBtn = document.getElementById("quick-preview-add-btn");
-  const quickImageInput = document.getElementById("quick-image-input");
 
   // تطبيق النصوص من config.js
   document.getElementById("env-top-label").textContent = SITE_CONFIG.envelopeTopLabel;
@@ -176,7 +174,6 @@ document.addEventListener("DOMContentLoaded", () => {
     // آخر رسالة: افتح الصفحة الرئيسية
     screenIntro.classList.add("hidden");
     screenMain.classList.remove("hidden");
-    quickPreviewAddBtn.style.display = "block";
     window.scrollTo({ top: 0, behavior: "smooth" });
     revealVisibleCards();
   });
@@ -256,28 +253,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   window.addEventListener("scroll", revealVisibleCards);
   renderMemories();
-
-  // ميزة إضافة صور من جهازك فوراً للمعاينة السريعة
-  quickPreviewAddBtn.addEventListener("click", () => {
-    quickImageInput.click();
-  });
-
-  quickImageInput.addEventListener("change", (e) => {
-    const files = Array.from(e.target.files);
-    if (!files.length) return;
-    files.forEach((file) => {
-      const url = URL.createObjectURL(file);
-      SITE_CONFIG.memories.push({
-        image: url,
-        caption: "ذكرى جديدة مع بعض ❤️"
-      });
-    });
-    renderMemories();
-    // التمرير لآخر صورة أضيفت
-    setTimeout(() => {
-      memoriesList.lastElementChild?.scrollIntoView({ behavior: "smooth" });
-    }, 150);
-  });
 
   // ---------------------------------------------------------
   // 6. التنقل بين الصور والرسالة النهائية
